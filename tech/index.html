@@ -7,6 +7,12 @@
   <meta name="description" content="AI Engineer e consulente per progetti artistico-tecnologici. Soluzioni enterprise e installazioni creative.">
   <!-- Favicon -->
   <link rel="icon" type="image/png" href="/favicon_logo.png">
+  <!-- I testi arrivano da texts.json: si nascondono finché non è caricato, per non mostrare per un attimo quelli di riserva -->
+  <link rel="preload" href="texts.json" as="fetch" crossorigin>
+  <script>
+    document.documentElement.classList.add('texts-loading');
+    setTimeout(() => document.documentElement.classList.remove('texts-loading'), 1500);
+  </script>
   <style>
     @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@300;400;500&display=swap');
     
@@ -20,6 +26,12 @@
       --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
     }
     
+    .texts-loading [data-i18n^="hero."],
+    .texts-loading [data-i18n^="services."],
+    .texts-loading [data-i18n^="about."] {
+      visibility: hidden;
+    }
+
     * {
       margin: 0;
       padding: 0;
@@ -837,6 +849,23 @@
     fetch('../contacts.json')
       .then(r => r.json())
       .then(data => { contactsData = data; renderContacts(); });
+
+    // Testi modificabili dal pannello: sostituiscono quelli in translations, che restano come riserva.
+    function mergeTexts(target, source) {
+      Object.keys(source).forEach(k => {
+        if (source[k] && typeof source[k] === 'object') {
+          mergeTexts(target[k] = target[k] || {}, source[k]);
+        } else {
+          target[k] = source[k];
+        }
+      });
+    }
+
+    fetch('texts.json')
+      .then(r => r.ok ? r.json() : Promise.reject(new Error(r.status)))
+      .then(data => { mergeTexts(translations, data); updateLanguage(); })
+      .catch(e => console.warn('texts.json non caricato, uso i testi di riserva', e))
+      .finally(() => document.documentElement.classList.remove('texts-loading'));
 
     fetch('projects.json')
       .then(r => r.json())
