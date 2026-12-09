@@ -13,13 +13,25 @@
     },
     "links": [
       {
-        "url": "https://arojam.it/"
+        "url": "https://arojam.it/",
+        "label": {
+          "it": "AroJam.it",
+          "en": "AroJam.it"
+        }
       },
       {
-        "url": "https://arojam.me/"
+        "url": "https://arojam.me/",
+        "label": {
+          "it": "AroJam.me",
+          "en": "AroJam.me"
+        }
       },
       {
-        "url": "https://arojam.it/arte/"
+        "url": "https://arojam.it/arte/",
+        "label": {
+          "it": "AroJam - Arte",
+          "en": "AroJam - Arte"
+        }
       }
     ]
   },
