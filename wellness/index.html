@@ -7,6 +7,12 @@
   <meta name="description" content="Massaggio svedese e letture I Ching a Napoli.">
   <!-- Favicon -->
   <link rel="icon" type="image/png" href="/favicon_logo.png">
+  <!-- I testi arrivano da texts.json: si nascondono finché non è caricato, per non mostrare per un attimo quelli di riserva -->
+  <link rel="preload" href="texts.json" as="fetch" crossorigin>
+  <script>
+    document.documentElement.classList.add('texts-loading');
+    setTimeout(() => document.documentElement.classList.remove('texts-loading'), 1500);
+  </script>
   <style>
     @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@300;400;500&display=swap');
     
@@ -18,6 +24,15 @@
       --gray-dark: #333;
       --accent: #c9a961;
       --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .texts-loading [data-i18n^="hero."],
+    .texts-loading [data-i18n^="services."],
+    .texts-loading [data-i18n^="pricing."],
+    .texts-loading [data-i18n^="about."],
+    .texts-loading [data-i18n^="contact."],
+    .texts-loading [data-i18n^="donation."] {
+      visibility: hidden;
     }
     
     * {
@@ -591,8 +606,8 @@
     <div class="pricing-grid">
       <div class="pricing-card">
         <h3 data-i18n="pricing.massage">Massaggio Svedese</h3>
-        <div class="price">€30 / 60 min</div>
-        <div class="price" style="font-size: 1.5rem; margin-top: 0.5rem;">€45 / 90 min</div>
+        <div class="price" data-i18n="pricing.price60">€30 / 60 min</div>
+        <div class="price" style="font-size: 1.5rem; margin-top: 0.5rem;" data-i18n="pricing.price90">€45 / 90 min</div>
         <div class="duration" data-i18n="pricing.massage_complete">(sessione completa)</div>
         <div class="note" data-i18n="pricing.massage_note">Tariffa introduttiva limitata ai primi clienti</div>
         <div class="note" style="margin-top: 0.5rem; font-size: 0.8rem;" data-i18n="pricing.massage_standard">Prezzo standard: €50/60min - €75/90min</div>
@@ -695,6 +710,8 @@
         },
         pricing: {
           title: "Tariffe",
+          price60: "€30 / 60 min",
+          price90: "€45 / 90 min",
           massage: "Massaggio Svedese",
           massage_complete: "(sessione completa)",
           massage_note: "Tariffa introduttiva limitata ai primi clienti",
@@ -764,6 +781,8 @@
         },
         pricing: {
           title: "Rates",
+          price60: "€30 / 60 min",
+          price90: "€45 / 90 min",
           massage: "Swedish Massage",
           massage_complete: "(complete session)",
           massage_note: "Introductory rate limited to first clients",
@@ -824,6 +843,23 @@
     fetch('../contacts.json')
       .then(r => r.json())
       .then(data => { contactsData = data; renderContacts(); });
+
+    // Testi modificabili dal pannello: sostituiscono quelli in translations, che restano come riserva.
+    function mergeTexts(target, source) {
+      Object.keys(source).forEach(k => {
+        if (source[k] && typeof source[k] === 'object') {
+          mergeTexts(target[k] = target[k] || {}, source[k]);
+        } else {
+          target[k] = source[k];
+        }
+      });
+    }
+
+    fetch('texts.json')
+      .then(r => r.ok ? r.json() : Promise.reject(new Error(r.status)))
+      .then(data => { mergeTexts(translations, data); updateLanguage(); })
+      .catch(e => console.warn('texts.json non caricato, uso i testi di riserva', e))
+      .finally(() => document.documentElement.classList.remove('texts-loading'));
 
     // Language switcher
     const langOptions = document.querySelectorAll('.lang-option');

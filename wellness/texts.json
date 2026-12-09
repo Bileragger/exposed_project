@@ -1,0 +1,108 @@
+{
+  "it": {
+    "hero": {
+      "title": "Wellness & Awareness",
+      "subtitle": "Massaggio svedese e letture I Ching a Napoli.",
+      "cta": "Prenota Sessione"
+    },
+    "services": {
+      "iching": {
+        "title": "I Ching",
+        "desc": "Letture personalizzate del Libro dei Mutamenti per riflessione, insight e guida decisionale. Pratica spirituale personale sviluppata negli anni.",
+        "f1": "Letture individuali",
+        "f2": "Interpretazione esagrammi",
+        "f3": "Sessioni in presenza o online",
+        "f4": "Richiesta via email",
+        "note": "Offerta libera"
+      },
+      "massage": {
+        "title": "Massaggio Svedese",
+        "desc": "Massaggiatore certificato, attualmente in fase di costruzione esperienza pratica post-formazione. Sessioni di rilassamento e benessere corporeo da 60 o 90 minuti.",
+        "f1": "Sessioni da 60 o 90 minuti",
+        "f2": "Tecniche classiche svedesi",
+        "f3": "Massaggio presso domicilio in centro",
+        "f4": "Su appuntamento",
+        "note": "Tariffa introduttiva per nuovi clienti"
+      }
+    },
+    "pricing": {
+      "price60": "€30 / 60 min",
+      "price90": "€45 / 90 min",
+      "massage": "Massaggio Svedese",
+      "massage_complete": "(sessione completa)",
+      "massage_note": "Tariffa introduttiva limitata ai primi clienti",
+      "massage_standard": "Prezzo standard: €50/60min - €75/90min",
+      "iching": "Lettura I Ching",
+      "iching_duration": "Pratica spirituale",
+      "iching_note": "Donazione facoltativa secondo le tue possibilità",
+      "freewill": "Offerta libera"
+    },
+    "about": {
+      "text1": "Sono Simone, massaggiatore certificato in massaggio svedese e praticante I Ching. Ho completato la formazione in massaggio e ora sto costruendo esperienza pratica con clienti reali.",
+      "text2": "L'I Ching è una pratica spirituale che porto avanti da anni e che condivido con chi cerca riflessione e guida attraverso l'antica saggezza del Libro dei Mutamenti.",
+      "text3": "Entrambi i servizi sono offerti separatamente: il massaggio come servizio professionale a tariffa fissa, l'I Ching come pratica spirituale a offerta libera."
+    },
+    "contact": {
+      "intro": "Per prenotare una sessione di massaggio o richiedere una lettura I Ching, contattami via email o WhatsApp.",
+      "city": "Napoli, Italia"
+    },
+    "donation": {
+      "title": "Hai ricevuto una lettura I Ching?",
+      "text": "Le letture I Ching sono offerte a donazione libera. Se hai già beneficiato di una consultazione, puoi contribuire secondo le tue possibilità e il valore che senti di aver ricevuto.",
+      "cta": "Dona via PayPal"
+    }
+  },
+  "en": {
+    "hero": {
+      "title": "Wellness & Awareness",
+      "subtitle": "Swedish massage and I Ching readings in Naples.",
+      "cta": "Book Session"
+    },
+    "services": {
+      "iching": {
+        "title": "I Ching",
+        "desc": "Personalized readings of the Book of Changes for reflection, insight, and decision guidance. Personal spiritual practice developed over the years.",
+        "f1": "Individual readings",
+        "f2": "Hexagram interpretation",
+        "f3": "In-person or online sessions",
+        "f4": "Request via email",
+        "note": "Free-will offering"
+      },
+      "massage": {
+        "title": "Swedish Massage",
+        "desc": "Certified massage therapist, currently building practical experience post-training. Sessions focused on relaxation and physical well-being, 60 or 90 minutes.",
+        "f1": "60 or 90-minute sessions",
+        "f2": "Classic Swedish techniques",
+        "f3": "Home massage in the city centre",
+        "f4": "By appointment",
+        "note": "Introductory rate for new clients"
+      }
+    },
+    "pricing": {
+      "price60": "€30 / 60 min",
+      "price90": "€45 / 90 min",
+      "massage": "Swedish Massage",
+      "massage_complete": "(complete session)",
+      "massage_note": "Introductory rate limited to first clients",
+      "massage_standard": "Standard price: €50/60min - €75/90min",
+      "iching": "I Ching Reading",
+      "iching_duration": "Spiritual practice",
+      "iching_note": "Optional donation according to your means",
+      "freewill": "Free-will offering"
+    },
+    "about": {
+      "text1": "I'm Simone, a certified Swedish massage therapist and I Ching practitioner. I've completed my massage training and am now building practical experience with real clients.",
+      "text2": "I Ching is a spiritual practice I've maintained for years and share with those seeking reflection and guidance through the ancient wisdom of the Book of Changes.",
+      "text3": "Both services are offered separately: massage as a professional service at a fixed rate, I Ching as a spiritual practice on a free-will basis."
+    },
+    "contact": {
+      "intro": "To book a massage session or request an I Ching reading, contact me via email or WhatsApp.",
+      "city": "Naples, Italy"
+    },
+    "donation": {
+      "title": "Have you received an I Ching reading?",
+      "text": "I Ching readings are offered on a free-will donation basis. If you've already benefited from a consultation, you can contribute according to your means and the value you feel you received.",
+      "cta": "Donate via PayPal"
+    }
+  }
+}
